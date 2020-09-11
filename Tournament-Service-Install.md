@@ -1,0 +1,18 @@
+## Create project
+` oc new-project petbattle`
+
+## Create Keycloak instance
+` oc apply -f keycloak-instance.yml`
+
+## Create Infinispan instance with custom credentials
+` kubectl create secret generic --from-file=identities.yaml  tournament-cache-authsecret`
+
+`oc apply -f infinispan-setup.yml`
+
+## Create MongoDB via Helm
+` helm repo add bitnami https://charts.bitnami.com/bitnami`
+
+` helm install tournamentdb bitnami/mongodb --set podSecurityContext.fsGroup=1000580000,containerSecurityContext.runAsUser=1000580000,auth.enabled=true,auth.password=tpassword,auth.username=tuser,auth.database=tauth`
+
+## Create ConfigMap with truststore
+` oc apply -f truststore-cm.yml`
