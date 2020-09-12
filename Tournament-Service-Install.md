@@ -1,6 +1,12 @@
 ## Create project
 ` oc new-project petbattle`
 
+## Install requisite operators
+
+* Infinispan
+* Cert-Utils
+* Keycloak
+
 ## Create Keycloak instance
 ` oc apply -f keycloak-instance.yml`
 
