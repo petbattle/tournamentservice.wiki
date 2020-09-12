@@ -10,6 +10,9 @@
 ## Create Keycloak instance
 ` oc apply -f keycloak-instance.yml`
 
+## Create the Keycloak realm
+`oc apply -f src/main/ocp-resources/keycloak-realm.yml`
+
 ## Create Infinispan instance with custom credentials
 ` kubectl create secret generic --from-file=identities.yaml  tournament-cache-authsecret`
 
