@@ -16,6 +16,17 @@
 ## Create Infinispan instance with custom credentials
 ` kubectl create secret generic --from-file=identities.yaml  tournament-cache-authsecret`
 
+### Patch the infinispan csv to use the working operator and server image
+
+`
+
+                - name: DEFAULT_IMAGE
+
+                  value: quay.io/infinispan/server:11.0.3.Final-2
+
+                image: quay.io/infinispan/operator:latest 
+`
+
 `oc apply -f infinispan-setup.yml`
 
 ## Create MongoDB via Helm
