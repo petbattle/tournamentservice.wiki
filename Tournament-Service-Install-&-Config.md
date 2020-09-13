@@ -13,6 +13,12 @@
 ## Create the Keycloak realm
 `oc apply -f src/main/ocp-resources/keycloak-realm.yml`
 
+## Create the Keycloak client
+`oc apply -f src/main/ocp-resources/keycloak-client.yml`
+
+### To view the admin password
+`kubectl get secret credential-pbkeycloak -o go-template='{{range $k,$v := .data}}{{printf "%s: " $k}}{{if not $v}}{{$v}}{{else}}{{$v | base64decode}}{{end}}{{"\n"}}{{end}}'`
+
 ## Create Infinispan instance with custom credentials
 ` kubectl create secret generic --from-file=identities.yaml  tournament-cache-authsecret`
 
